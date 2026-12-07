@@ -29,6 +29,27 @@ def get_book_title_by_genre():
 
     print(titles)
 
+def search_airports():
+
+    search_type = input("Search for airport using (1) their name or (2) their IATA code: ")
+    if search_type = 1:
+        name = input("input airport name: ")
+        query = f"SELECT iatacode, name, country FROM airport WHERE name ILIKE '%{name}%'"
+    elif search_type = 2:
+        iata = input("input airport IATA: ")
+        query = f"SELECT iatacode, name, country FROM airport WHERE iata ILIKE '%{iata}%'"
+    else:
+        print("incorrect input")
+        break;
+
+
+    cur.execute(query)
+    result = cur.fetchall()
+    titles = [row[0] for row in result]
+
+    print(titles)
+
+
 if __name__ == "__main__":
 
     while True:
