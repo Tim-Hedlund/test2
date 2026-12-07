@@ -52,7 +52,6 @@ def search_language():
 
 
 if __name__ == "__main__":
-
     while True:
         print("--commands--")
         print("(1) search for airport")
