@@ -10,7 +10,7 @@ Remember to follow best practices for secure coding in production environments.
 # Acquire a connection to the database by specifying the credentials.
 conn = psycopg2.connect(
     host="psql-dd1368-ht26.sys.kth.se", 
-    database="timhedl_lab1",
+    database="lab_2_group_77",
     user="timhedl",
     password="tZSXGhEt")
 print(conn)
