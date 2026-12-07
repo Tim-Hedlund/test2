@@ -30,18 +30,25 @@ def get_book_title_by_genre():
     print(titles)
 
 if __name__ == "__main__":
-    # Example:
-    # Execute a query which returns all genres including the genre id.
-    cur.execute("SELECT * from genre ")
 
-    # Print the first row returned.
-    print(cur.fetchone())
+    while True:
+        print("--commands--")
+        print("(1) search for airport")
+        print("(2) show all countries that speak a language and the amounts in those countries")
+        print("(3) create a new desert in a given province")
+
+    choice = input("Input: ")
     
-    # Print the next row returned.
-    print(cur.fetchone())
+    if choice == "1":
+        search_airport()
+    elif choice == "2":
+        search_language()
+    elif choice == "3":
+        create_desert()
+    elif choice == "4":
+        break
+    else:
+        print("Invalid input, only write the number")
+        
     
-    # Print all the remaining rows returned.
-    print(cur.fetchall())
-    
-    # Close the connection to the database.
-    conn.close()
+conn.close()
