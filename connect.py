@@ -49,27 +49,34 @@ def search_airports():
         print(f"{row[0]} ({row[1]}) - {row[2]}")
 
 def search_language():
+    pass
+
+
+def create_desert():
+    pass
 
 
 if __name__ == "__main__":
     while True:
-        print("--commands--")
+        print("\n--commands--")
         print("(1) search for airport")
         print("(2) show all countries that speak a language and the amounts in those countries")
         print("(3) create a new desert in a given province")
+        print("(4) quit")
 
-    choice = input("Input: ")
-    
-    if choice == "1":
-        search_airport()
-    elif choice == "2":
-        search_language()
-    elif choice == "3":
-        create_desert()
-    elif choice == "4":
-        break
-    else:
-        print("Invalid input, only write the number")
-        
+        choice = input("Input: ")
+
+        if choice == "1":
+            search_airports()
+        elif choice == "2":
+            search_language()
+        elif choice == "3":
+            create_desert()
+        elif choice == "4":
+            break
+        else:
+            print("Invalid input, only write the number")
+
+    conn.close()      
     
 conn.close()
