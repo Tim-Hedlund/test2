@@ -61,27 +61,47 @@ def search_language():
 
 
 def create_desert():
-    country = input("Input target country name: ")
-    province = input("Input target province name: ")
-
-    query = f"SELECT c.name, p.name FROM province p JOIN country c ON p.country = c.code WHERE c.name ILIKE '%{country}%' AND p.name ILIKE '%{province}%'"
-    cur.execute(query)
-    result = cur.fetchone()
-
-    if result is None:
-        print("That country and province combination does not exist.")
-        return
-
     desert_name = input("Input target/new desert name: ")
+    new_desert = False;
     
     query = f"SELECT name FROM desert WHERE name = '{desert_name}';"
     cur.execute(query)
     result = cur.fetchone()
 
-    if result is not None:
-        print("Desert already exists.")
-        return
+    if result is None:
+        print("Desert name is new and will be added to deserts.")
+        new_desert = True;
+    else:
+        print("Desert already exists therefore only a new province will be added.")
+
+    while True:
+        country = input("Input target country name: ")
+        province = input("Input target province name: ")
+
+        query = f"SELECT c.name, p.name FROM province p JOIN country c ON p.country = c.code WHERE c.name ILIKE '%{country}%' AND p.name ILIKE '%{province}%'"
+        cur.execute(query)
+        result = cur.fetchone()
+
+        if result is None:
+            print("That country and province combination does not exist, try again.")
+        else:
+            country_code = result[0]
+            province_name = result[1]
+            break;
     
+    if new_desert:
+        location = input("input location: ")
+        coord1 = input("Input coordinate 1: ")
+        coord2 = input("Input coordinate 2: ")
+
+        query = f"INSERT INTO desert (name, area, coordinates) VALUES ('{desert_name}', {area}, ROW({coord1}, {coord2}));"
+        cur.execute(query)
+
+    query = f"INSERT INTO geo_desert (desert, country, province) VALUES ('{desert_name}', '{country_code}', '{province_name}');"
+    cur.execute(query)
+
+    conn.commit()
+    print(f"Added {desert_name} to {province_name} ({country_code}).")
 
 
 if __name__ == "__main__":
