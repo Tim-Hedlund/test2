@@ -74,6 +74,14 @@ def create_desert():
 
     desert_name = input("Input target/new desert name: ")
     
+    query = f"SELECT name FROM desert WHERE name = '{desert_name}';"
+    cur.execute(query)
+    result = cur.fetchone()
+
+    if result is not None:
+        print("Desert already exists.")
+        return
+    
 
 
 if __name__ == "__main__":
