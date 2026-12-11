@@ -48,19 +48,11 @@ def search_airports():
     for row in result:
         print(f"{row[0]} ({row[1]}) - {row[2]}")
 
+
+#Show a list of countries that speak a given language and the number of speakers in said countries.
 def search_language():
-    search_type = input("Search for airport using (1) their name or (2) their IATA code: ")
-
-    if search_type == "1":
-        name = input("Input airport name: ")
-        query = f"SELECT name, iatacode, country FROM airport WHERE name ILIKE '%{name}%'"
-    elif search_type == "2":
-        iata = input("Input airport IATA: ")
-        query = f"SELECT name, iatacode, country FROM airport WHERE iatacode ILIKE '%{iata}%'"
-    else:
-        print("Incorrect input")
-        return
-
+    name = input("Input language name: ")
+    query = f"SELECT c.name, s.language, ROUND(c.population * s.percentage / 100) AS numberspeaker FROM spoken s JOIN country c ON c.code = s.country WHERE s.percentage IS NOT NULL AND s.language ILIKE '%{name}%' ORDER BY numberspeaker DESC;"
     cur.execute(query)
     result = cur.fetchall()
 
