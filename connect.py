@@ -49,7 +49,23 @@ def search_airports():
         print(f"{row[0]} ({row[1]}) - {row[2]}")
 
 def search_language():
-    pass
+    search_type = input("Search for airport using (1) their name or (2) their IATA code: ")
+
+    if search_type == "1":
+        name = input("Input airport name: ")
+        query = f"SELECT name, iatacode, country FROM airport WHERE name ILIKE '%{name}%'"
+    elif search_type == "2":
+        iata = input("Input airport IATA: ")
+        query = f"SELECT name, iatacode, country FROM airport WHERE iatacode ILIKE '%{iata}%'"
+    else:
+        print("Incorrect input")
+        return
+
+    cur.execute(query)
+    result = cur.fetchall()
+
+    for row in result:
+        print(f"{row[0]} ({row[1]}) - {row[2]}")
 
 
 def create_desert():
