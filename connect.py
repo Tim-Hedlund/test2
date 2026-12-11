@@ -52,7 +52,7 @@ def search_airports():
 #Show a list of countries that speak a given language and the number of speakers in said countries.
 def search_language():
     name = input("Input language name: ")
-    query = f"SELECT c.name, s.language, ROUND(c.population * s.percentage / 100) AS numberspeaker FROM spoken s JOIN country c ON c.code = s.country WHERE s.percentage IS NOT NULL AND s.language ILIKE '%{name}%' ORDER BY numberspeaker DESC"
+    query = f"SELECT c.name, s.language, ROUND(c.population * s.percentage / 100) AS numberspeaker FROM spoken s JOIN country c ON c.code = s.country WHERE s.percentage IS NOT NULL AND s.language ILIKE '%{name}%' ORDER BY numberspeaker DESC;"
     cur.execute(query)
     result = cur.fetchall()
 
