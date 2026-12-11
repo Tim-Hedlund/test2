@@ -90,7 +90,7 @@ def create_desert():
             break;
     
     if new_desert:
-        location = input("input location: ")
+        print("--input location--")
         coord1 = input("Input coordinate 1: ")
         coord2 = input("Input coordinate 2: ")
 
