@@ -106,5 +106,3 @@ if __name__ == "__main__":
             print("Invalid input, only write the number")
 
     conn.close()      
-    
-conn.close()
