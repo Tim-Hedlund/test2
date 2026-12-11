@@ -78,15 +78,15 @@ def create_desert():
         country = input("Input target country name: ")
         province = input("Input target province name: ")
 
-        query = f"SELECT c.name, p.name FROM province p JOIN country c ON p.country = c.code WHERE c.name ILIKE '%{country}%' AND p.name ILIKE '%{province}%'"
+        query = f"SELECT c.name, c.code, p.name FROM province p JOIN country c ON p.country = c.code WHERE c.name ILIKE '%{country}%' AND p.name ILIKE '%{province}%'"
         cur.execute(query)
         result = cur.fetchone()
 
         if result is None:
             print("That country and province combination does not exist, try again.")
         else:
-            country_code = result[0]
-            province_name = result[1]
+            country_code = result[1]
+            province_name = result[2]
             break;
     
     if new_desert:
