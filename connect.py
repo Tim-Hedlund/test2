@@ -61,7 +61,19 @@ def search_language():
 
 
 def create_desert():
-    pass
+    country = input("Input target country name: ")
+    province = input("Input target province name: ")
+
+    query = f"SELECT c.name, p.name FROM province p JOIN country c ON p.country = c.code WHERE c.name ILIKE '%{country}%' AND p.name ILIKE '%{province}%'"
+    cur.execute(query)
+    result = cur.fetchone()
+
+    if result is None:
+        print("That country and province combination does not exist.")
+        return
+
+    desert_name = input("Input target/new desert name: ")
+    
 
 
 if __name__ == "__main__":
